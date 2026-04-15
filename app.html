@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What Should I Eat?</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(160deg, #8b3a1f 0%, #bd5d38 30%, #d4724a 70%, #e8885e 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .food-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
+        .food-emoji {
+            position: absolute; font-size: 2rem; opacity: 0.1;
+            animation: floatFood linear infinite;
+        }
+        @keyframes floatFood {
+            0% { transform: translateY(110vh) rotate(0deg); }
+            100% { transform: translateY(-10vh) rotate(360deg); }
+        }
+
+        .app-container {
+            position: relative; z-index: 1;
+            max-width: 680px; margin: 0 auto;
+            padding: 40px 20px; min-height: 100vh;
+            display: flex; flex-direction: column; align-items: center;
+        }
+
+        .app-header { text-align: center; margin-bottom: 36px; }
+        .app-header h1 {
+            font-size: 2.8rem; font-weight: 800;
+            letter-spacing: -1px; text-shadow: 0 3px 12px rgba(0,0,0,0.2);
+        }
+        .app-header .emoji-title { font-size: 3rem; display: block; margin-bottom: 8px; }
+        .app-header .subtitle { margin-top: 10px; font-size: 1rem; opacity: 0.8; font-weight: 300; }
+
+        .progress-wrapper { width: 100%; max-width: 500px; margin-bottom: 28px; }
+        .progress-bar-bg { width: 100%; height: 7px; background: rgba(255,255,255,0.15); border-radius: 4px; overflow: hidden; }
+        .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #ffd43b, #ff6b6b); border-radius: 4px; transition: width 0.5s ease; }
+        .progress-text { text-align: center; font-size: 0.8rem; opacity: 0.6; margin-top: 6px; }
+
+        .quiz-card, .result-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 22px;
+            padding: 40px 36px;
+            width: 100%; max-width: 600px;
+            animation: cardIn 0.4s ease-out;
+        }
+        @keyframes cardIn {
+            from { opacity: 0; transform: translateY(20px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .quiz-card h2 { font-size: 1.4rem; font-weight: 600; margin-bottom: 24px; line-height: 1.4; }
+
+        .options { display: flex; flex-direction: column; gap: 12px; }
+        .option-btn {
+            background: rgba(255,255,255,0.08);
+            border: 2px solid rgba(255,255,255,0.18);
+            color: #fff; padding: 16px 20px; border-radius: 14px;
+            font-family: 'Outfit', sans-serif; font-size: 1rem;
+            cursor: pointer; transition: all 0.25s ease;
+            text-align: left; display: flex; align-items: center; gap: 14px;
+        }
+        .option-btn:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: rgba(255,255,255,0.4);
+            transform: translateX(6px);
+        }
+        .option-btn .icon { font-size: 1.6rem; flex-shrink: 0; }
+
+        .result-card { text-align: center; }
+        .result-card .meal-emoji { font-size: 5rem; margin-bottom: 12px; animation: bounceIn 0.6s ease; }
+        @keyframes bounceIn { 0% { transform: scale(0); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
+        .result-card h2 { font-size: 2rem; font-weight: 700; margin-bottom: 6px; }
+        .result-card .meal-type { font-size: 0.95rem; opacity: 0.65; font-weight: 300; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 2px; }
+        .result-card .meal-description { font-size: 1.05rem; line-height: 1.7; opacity: 0.9; margin-bottom: 24px; text-align: left; }
+
+        .meal-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 28px; }
+        .stat { background: rgba(255,255,255,0.08); border-radius: 12px; padding: 14px 8px; }
+        .stat .stat-value { font-size: 1.2rem; font-weight: 700; }
+        .stat .stat-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.55; margin-top: 3px; }
+
+        .ingredients-list { text-align: left; background: rgba(255,255,255,0.06); border-radius: 12px; padding: 18px 24px; margin-bottom: 24px; }
+        .ingredients-list h3 { font-size: 1rem; font-weight: 600; margin-bottom: 10px; opacity: 0.85; }
+        .ingredients-list ul { list-style: none; padding: 0; }
+        .ingredients-list li { padding: 4px 0; font-size: 0.95rem; opacity: 0.8; }
+        .ingredients-list li::before { content: '✓ '; color: #ffd43b; font-weight: bold; }
+
+        .restart-btn, .start-btn {
+            border: none; color: #fff;
+            padding: 14px 40px; border-radius: 30px;
+            font-family: 'Outfit', sans-serif; font-size: 1.05rem; font-weight: 600;
+            cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .start-btn { background: linear-gradient(135deg, #ffd43b, #ff6b6b); color: #3d2b1f; font-weight: 700; padding: 16px 48px; font-size: 1.1rem; }
+        .restart-btn { background: linear-gradient(135deg, #ff6b6b, #bd5d38); }
+        .start-btn:hover, .restart-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.3); }
+
+        .back-link { margin-top: 30px; font-size: 0.9rem; }
+        .back-link a { color: rgba(255,255,255,0.55); text-decoration: none; transition: color 0.3s; }
+        .back-link a:hover { color: #fff; }
+
+        .welcome h2 { font-size: 1.3rem; font-weight: 400; line-height: 1.6; margin-bottom: 24px; opacity: 0.9; }
+
+        .hidden { display: none !important; }
+
+        @media (max-width: 500px) {
+            .meal-stats { grid-template-columns: repeat(2, 1fr); }
+            .app-header h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="food-bg" id="foodBg"></div>
+
+    <div class="app-container">
+        <div class="app-header">
+            <span class="emoji-title">🍳🥗🍝🌮</span>
+            <h1>What Should I Eat?</h1>
+            <p class="subtitle">Answer 5 quick questions. Get a personalized meal idea with a recipe.</p>
+        </div>
+
+        <div class="progress-wrapper hidden" id="progressWrapper">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill" style="width: 0%"></div></div>
+            <div class="progress-text" id="progressText">Question 1 of 5</div>
+        </div>
+
+        <div class="quiz-card welcome" id="welcomeScreen">
+            <h2>Staring into the fridge with no ideas? We've all been there. Take this 30-second quiz and I'll recommend a delicious, student-budget-friendly meal based on your mood, time, and what you're craving.</h2>
+            <button class="start-btn" onclick="startQuiz()">I'm Hungry! &rarr;</button>
+        </div>
+
+        <div class="quiz-card hidden" id="quizCard">
+            <h2 id="questionText"></h2>
+            <div class="options" id="optionsArea"></div>
+        </div>
+
+        <div class="result-card hidden" id="resultCard">
+            <div class="meal-emoji" id="resultEmoji"></div>
+            <h2 id="resultName"></h2>
+            <div class="meal-type" id="resultType"></div>
+            <div class="meal-stats" id="resultStats"></div>
+            <div class="meal-description" id="resultDescription"></div>
+            <div class="ingredients-list" id="resultIngredients"></div>
+            <button class="restart-btn" onclick="restartQuiz()">Try Again</button>
+        </div>
+
+        <div class="back-link">
+            <a href="scratch.html">&larr; Back to Nutrition Page</a>
+        </div>
+    </div>
+
+    <script>
+        // Floating food emojis
+        (function() {
+            const emojis = ['🍎','🥑','🍕','🥦','🍗','🥕','🍌','🧀','🍇','🥚','🌽','🍓','🥜','🍞','🍊','🥒','🍋','🫐'];
+            const c = document.getElementById('foodBg');
+            for (let i = 0; i < 22; i++) {
+                const e = document.createElement('div');
+                e.className = 'food-emoji';
+                e.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                e.style.left = Math.random() * 100 + '%';
+                e.style.fontSize = (Math.random() * 1.5 + 1.5) + 'rem';
+                e.style.animationDuration = (Math.random() * 20 + 18) + 's';
+                e.style.animationDelay = (Math.random() * 12) + 's';
+                c.appendChild(e);
+            }
+        })();
+
+        const questions = [
+            { text: "What's your vibe right now?", options: [
+                { icon: "😴", label: "Tired — I need comfort food", value: "comfort" },
+                { icon: "💪", label: "Energized — fuel me up healthy", value: "healthy" },
+                { icon: "🎉", label: "Adventurous — surprise me!", value: "adventurous" },
+                { icon: "😌", label: "Chill — something simple and light", value: "light" }
+            ]},
+            { text: "How much time do you have to cook?", options: [
+                { icon: "⚡", label: "Under 10 minutes", value: "fast" },
+                { icon: "⏱️", label: "15–20 minutes", value: "medium" },
+                { icon: "👨‍🍳", label: "30+ minutes — I'm feeling chef-y", value: "slow" }
+            ]},
+            { text: "What sounds most appealing?", options: [
+                { icon: "🥩", label: "Something meaty and savory", value: "savory" },
+                { icon: "🥬", label: "Fresh veggies and greens", value: "fresh" },
+                { icon: "🍝", label: "Carb-loaded goodness", value: "carbs" },
+                { icon: "🍳", label: "Breakfast for dinner? Always.", value: "breakfast" }
+            ]},
+            { text: "What's your budget situation?", options: [
+                { icon: "💸", label: "Broke — like really broke", value: "cheap" },
+                { icon: "💵", label: "Normal — can swing a grocery run", value: "normal" },
+                { icon: "💰", label: "Treat yourself mode", value: "treat" }
+            ]},
+            { text: "Any dietary preferences?", options: [
+                { icon: "🍖", label: "Nope — I eat everything", value: "anything" },
+                { icon: "🌱", label: "Vegetarian / plant-forward", value: "veggie" },
+                { icon: "🥓", label: "High protein is the priority", value: "protein" },
+                { icon: "🫓", label: "Low carb / keto-ish", value: "lowcarb" }
+            ]}
+        ];
+
+        const meals = [
+            { name: "Loaded Scrambled Egg Wrap", type: "Quick Breakfast-for-Dinner", emoji: "🌯",
+              cal: "420", protein: "28g", carbs: "32g", fat: "18g",
+              description: "Fluffy scrambled eggs loaded with diced peppers, onions, and shredded cheese, all wrapped in a warm tortilla. Top with hot sauce for a kick. My go-to when I need something fast and filling at any hour.",
+              ingredients: ["3 eggs", "1 flour tortilla", "Shredded cheese", "Diced bell pepper", "Diced onion", "Salt & pepper", "Hot sauce"],
+              tags: ["comfort","fast","medium","breakfast","savory","cheap","normal","anything","protein","lowcarb"] },
+            { name: "Greek Yogurt Power Bowl", type: "No-Cook Healthy Bowl", emoji: "🥣",
+              cal: "380", protein: "24g", carbs: "48g", fat: "10g",
+              description: "Thick Greek yogurt topped with granola, fresh berries, a drizzle of honey, and chia seeds. Like dessert that's actually good for you. Zero cooking required.",
+              ingredients: ["1 cup Greek yogurt", "1/3 cup granola", "Mixed berries", "1 tbsp honey", "1 tsp chia seeds"],
+              tags: ["healthy","light","fast","fresh","breakfast","cheap","normal","veggie","anything","protein"] },
+            { name: "One-Pan Chicken Fajitas", type: "Sheet Pan Dinner", emoji: "🌮",
+              cal: "510", protein: "38g", carbs: "42g", fat: "16g",
+              description: "Sizzling strips of seasoned chicken with caramelized peppers and onions served in warm tortillas. Sheet pan, 400°F, 25 minutes — restaurant-quality fajitas at home.",
+              ingredients: ["2 chicken breasts, sliced", "2 bell peppers, sliced", "1 onion, sliced", "Olive oil", "Fajita seasoning", "Tortillas", "Sour cream & salsa"],
+              tags: ["adventurous","comfort","slow","medium","savory","normal","treat","anything","protein"] },
+            { name: "Garlic Butter Pasta", type: "Classic Comfort Bowl", emoji: "🍝",
+              cal: "480", protein: "14g", carbs: "62g", fat: "20g",
+              description: "Simple spaghetti tossed in golden garlic butter with parmesan and red pepper flakes. Proof that you don't need a lot of ingredients to make something incredible.",
+              ingredients: ["8 oz spaghetti", "4 cloves garlic, minced", "3 tbsp butter", "Parmesan cheese", "Red pepper flakes", "Salt"],
+              tags: ["comfort","fast","medium","carbs","cheap","normal","veggie","anything"] },
+            { name: "Teriyaki Chicken Rice Bowl", type: "Sweet & Savory Bowl", emoji: "🍚",
+              cal: "560", protein: "36g", carbs: "58g", fat: "14g",
+              description: "Chicken thighs glazed in homemade teriyaki (soy sauce, brown sugar, garlic, ginger) over steamed rice with broccoli. Better than takeout and cheaper too.",
+              ingredients: ["2 chicken thighs", "1 cup rice", "Soy sauce", "Brown sugar", "Garlic & ginger", "Broccoli", "Sesame seeds"],
+              tags: ["adventurous","comfort","slow","medium","savory","carbs","normal","treat","anything","protein"] },
+            { name: "Mediterranean Veggie Wrap", type: "Fresh & Light Lunch", emoji: "🥙",
+              cal: "340", protein: "15g", carbs: "38g", fat: "16g",
+              description: "Whole wheat wrap stuffed with hummus, cucumbers, tomatoes, red onion, feta, and spinach with a squeeze of lemon. Takes 3 minutes and tastes amazing.",
+              ingredients: ["1 whole wheat wrap", "3 tbsp hummus", "Cucumber", "Tomato", "Red onion", "Feta cheese", "Spinach", "Lemon juice"],
+              tags: ["healthy","light","fast","fresh","cheap","normal","veggie","anything"] },
+            { name: "Steak Burrito Bowl", type: "High-Protein Power Meal", emoji: "🥩",
+              cal: "620", protein: "44g", carbs: "52g", fat: "22g",
+              description: "Think Chipotle at home. Seasoned steak over cilantro-lime rice with black beans, corn, pico, cheese, and sour cream. Makes 2-3 servings and reheats perfectly.",
+              ingredients: ["8 oz flank steak", "Rice + lime + cilantro", "Black beans", "Corn", "Pico de gallo", "Cheese & sour cream"],
+              tags: ["adventurous","slow","savory","normal","treat","anything","protein","lowcarb"] },
+            { name: "PB Banana Overnight Oats", type: "Zero-Effort Breakfast", emoji: "🥜",
+              cal: "410", protein: "18g", carbs: "52g", fat: "16g",
+              description: "Mix oats, milk, peanut butter, chia seeds, and mashed banana in a jar the night before. Grab from fridge in the morning. No cooking, no excuses.",
+              ingredients: ["1/2 cup oats", "1/2 cup milk", "2 tbsp peanut butter", "1 banana", "1 tsp chia seeds", "Honey & cinnamon"],
+              tags: ["healthy","comfort","fast","breakfast","carbs","cheap","veggie","anything"] },
+            { name: "Cauliflower Fried Rice", type: "Low-Carb Stir Fry", emoji: "🥦",
+              cal: "290", protein: "22g", carbs: "14g", fat: "16g",
+              description: "Riced cauliflower stir-fried with eggs, peas, carrots, soy sauce, and sesame oil. Tastes shockingly close to real fried rice with a fraction of the carbs.",
+              ingredients: ["1 bag riced cauliflower", "2 eggs", "Frozen peas & carrots", "Soy sauce", "Sesame oil", "Garlic", "Green onions"],
+              tags: ["healthy","light","medium","fresh","savory","cheap","normal","anything","veggie","lowcarb","protein"] }
+        ];
+
+        let currentQuestion = 0, answers = [];
+
+        function startQuiz() {
+            document.getElementById('welcomeScreen').classList.add('hidden');
+            document.getElementById('progressWrapper').classList.remove('hidden');
+            document.getElementById('quizCard').classList.remove('hidden');
+            currentQuestion = 0; answers = [];
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('questionText').textContent = q.text;
+            document.getElementById('progressFill').style.width = (currentQuestion / questions.length * 100) + '%';
+            document.getElementById('progressText').textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
+            const area = document.getElementById('optionsArea');
+            area.innerHTML = '';
+            q.options.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerHTML = `<span class="icon">${opt.icon}</span><span>${opt.label}</span>`;
+                btn.onclick = () => selectAnswer(opt.value);
+                btn.style.opacity = '0'; btn.style.transform = 'translateX(-20px)';
+                btn.style.transition = `all 0.3s ease ${i * 0.07}s`;
+                area.appendChild(btn);
+                requestAnimationFrame(() => { btn.style.opacity = '1'; btn.style.transform = 'translateX(0)'; });
+            });
+        }
+
+        function selectAnswer(value) {
+            answers.push(value);
+            currentQuestion++;
+            if (currentQuestion < questions.length) {
+                const card = document.getElementById('quizCard');
+                card.style.animation = 'none'; card.offsetHeight;
+                card.style.animation = 'cardIn 0.4s ease-out';
+                showQuestion();
+            } else { showResult(); }
+        }
+
+        function showResult() {
+            document.getElementById('quizCard').classList.add('hidden');
+            document.getElementById('progressWrapper').classList.add('hidden');
+            let best = meals[0], bestScore = 0;
+            meals.forEach(m => {
+                let s = answers.reduce((a, v) => a + (m.tags.includes(v) ? 1 : 0), 0) + Math.random() * 0.4;
+                if (s > bestScore) { bestScore = s; best = m; }
+            });
+            document.getElementById('resultEmoji').textContent = best.emoji;
+            document.getElementById('resultName').textContent = best.name;
+            document.getElementById('resultType').textContent = best.type;
+            document.getElementById('resultDescription').textContent = best.description;
+            document.getElementById('resultStats').innerHTML = `
+                <div class="stat"><div class="stat-value">${best.cal}</div><div class="stat-label">Calories</div></div>
+                <div class="stat"><div class="stat-value">${best.protein}</div><div class="stat-label">Protein</div></div>
+                <div class="stat"><div class="stat-value">${best.carbs}</div><div class="stat-label">Carbs</div></div>
+                <div class="stat"><div class="stat-value">${best.fat}</div><div class="stat-label">Fat</div></div>`;
+            document.getElementById('resultIngredients').innerHTML = `<h3>What You'll Need:</h3><ul>${best.ingredients.map(i => `<li>${i}</li>`).join('')}</ul>`;
+            document.getElementById('resultCard').classList.remove('hidden');
+        }
+
+        function restartQuiz() {
+            document.getElementById('resultCard').classList.add('hidden');
+            document.getElementById('welcomeScreen').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>

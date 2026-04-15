@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Jordan</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@500;700&family=Muli:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Muli', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding-top: 0;
+            color: #343a40;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Saira Extra Condensed', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        h1 { font-size: 6rem; line-height: 5.5rem; }
+        h2 { font-size: 3.5rem; }
+
+        /* ===== SIDEBAR ===== */
+        #sideNav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 17rem;
+            height: 100%;
+            background-color: #bd5d38;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 2rem;
+            z-index: 1000;
+        }
+
+        #sideNav .navbar-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        #sideNav .navbar-brand img {
+            width: 10rem;
+            height: 10rem;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 0.5rem solid rgba(255, 255, 255, 0.2);
+        }
+
+        #sideNav .navbar-nav {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        #sideNav .nav-link {
+            font-weight: 800;
+            letter-spacing: 0.05rem;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.75);
+            padding: 0.75rem 1.5rem;
+            text-align: center;
+            font-size: 0.85rem;
+            transition: color 0.3s;
+        }
+
+        #sideNav .nav-link:hover,
+        #sideNav .nav-link.active {
+            color: #fff;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content {
+            margin-left: 17rem;
+        }
+
+        .resume-section {
+            padding: 5rem 3rem;
+            max-width: 75rem;
+            border-bottom: 1px solid #dee2e6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .resume-section:last-child {
+            border-bottom: none;
+        }
+
+        .resume-section h2 {
+            color: #343a40;
+        }
+
+        /* Name heading color */
+        .text-primary {
+            color: #bd5d38 !important;
+        }
+
+        /* Subheading */
+        .subheading {
+            text-transform: uppercase;
+            font-weight: 500;
+            font-family: 'Saira Extra Condensed', sans-serif;
+            font-size: 1.5rem;
+        }
+
+        /* Experience / Education items */
+        .resume-item {
+            margin-bottom: 2rem;
+        }
+
+        .resume-item .resume-date {
+            min-width: 10rem;
+            color: #bd5d38;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        /* Skills icons */
+        .list-social a {
+            color: #495057;
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            transition: color 0.3s;
+        }
+
+        .list-social a:hover {
+            color: #bd5d38;
+        }
+
+        /* Skill badges */
+        .skill-tag {
+            display: inline-block;
+            background: #bd5d38;
+            color: white;
+            padding: 0.3rem 0.9rem;
+            border-radius: 0.25rem;
+            margin: 0.2rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            #sideNav {
+                position: relative;
+                width: 100%;
+                height: auto;
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                padding: 1rem;
+            }
+            #sideNav .navbar-brand img { width: 5rem; height: 5rem; }
+            #sideNav .navbar-nav { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+            #sideNav .nav-link { padding: 0.5rem 0.8rem; font-size: 0.8rem; }
+            .main-content { margin-left: 0; }
+            .resume-section { padding: 3rem 1.5rem; min-height: auto; }
+            h1 { font-size: 3.5rem; line-height: 3.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR NAV -->
+    <nav id="sideNav">
+        <a class="navbar-brand" href="#page-top">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face" alt="Alex Jordan">
+        </a>
+        <div class="navbar-nav">
+            <a class="nav-link" href="#about">About</a>
+            <a class="nav-link" href="#experience">Experience</a>
+            <a class="nav-link" href="#education">Education</a>
+            <a class="nav-link" href="#skills">Skills</a>
+            <a class="nav-link" href="#awards">Awards</a>
+            <a class="nav-link" href="scratch.html">My Scratch Page</a>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+        <!-- ABOUT -->
+        <section class="resume-section" id="about">
+            <div>
+                <h1>Alex <span class="text-primary">Jordan</span></h1>
+                <div class="subheading mb-3">
+                    Provo, Utah · 
+                    <a href="mailto:alexjordan@byu.edu" style="color: #bd5d38;">alexjordan@byu.edu</a>
+                </div>
+                <p class="lead mb-4">
+                    I am a Brigham Young University student pursuing an Information Systems degree with a 3.72 GPA. 
+                    I have strong analytical skills, internship experience in tech, and a genuine passion for using 
+                    data and technology to solve business problems. Outside of school, I'm a big food and nutrition 
+                    nerd — I love cooking, meal prepping, and learning about how what we eat affects our energy and performance.
+                </p>
+                <div class="list-social">
+                    <a href="https://www.linkedin.com" target="_blank"><i class="bi bi-linkedin"></i></a>
+                    <a href="https://www.github.com" target="_blank"><i class="bi bi-github"></i></a>
+                    <a href="https://www.instagram.com" target="_blank"><i class="bi bi-instagram"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section class="resume-section" id="experience">
+            <div>
+                <h2 class="mb-5">Experience</h2>
+
+                <div class="d-flex flex-column flex-md-row justify-content-between resume-item">
+                    <div class="flex-grow-1">
+                        <h3 class="mb-0">IT Intern</h3>
+                        <div class="subheading mb-2">Qualtrics · Provo, UT</div>
+                        <ul>
+                            <li>Assisted the internal tools team in building dashboards to monitor system performance metrics</li>
+                            <li>Wrote SQL queries to extract and analyze data from production databases</li>
+                            <li>Collaborated with cross-functional teams to document and improve onboarding workflows</li>
+                        </ul>
+                    </div>
+                    <div class="flex-shrink-0 resume-date">
+                        <span>May 2025 – Aug 2025</span>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-column flex-md-row justify-content-between resume-item">
+                    <div class="flex-grow-1">
+                        <h3 class="mb-0">Sales Associate</h3>
+                        <div class="subheading mb-2">BYU Store · Provo, UT</div>
+                        <ul>
+                            <li>Provided customer service to 100+ customers daily during peak seasons</li>
+                            <li>Managed inventory tracking using point-of-sale systems</li>
+                            <li>Trained 5 new hires on store operations and register procedures</li>
+                        </ul>
+                    </div>
+                    <div class="flex-shrink-0 resume-date">
+                        <span>Sep 2023 – Apr 2025</span>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-column flex-md-row justify-content-between resume-item">
+                    <div class="flex-grow-1">
+                        <h3 class="mb-0">Volunteer Technology Specialist</h3>
+                        <div class="subheading mb-2">Community Outreach Program</div>
+                        <ul>
+                            <li>Set up and maintained computer labs and networking equipment</li>
+                            <li>Taught basic digital literacy workshops to community members</li>
+                            <li>Managed social media presence, growing followers by 40%</li>
+                        </ul>
+                    </div>
+                    <div class="flex-shrink-0 resume-date">
+                        <span>Jan 2021 – Dec 2022</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EDUCATION -->
+        <section class="resume-section" id="education">
+            <div>
+                <h2 class="mb-5">Education</h2>
+
+                <div class="d-flex flex-column flex-md-row justify-content-between resume-item">
+                    <div class="flex-grow-1">
+                        <h3 class="mb-0">Brigham Young University</h3>
+                        <div class="subheading mb-2">B.S. Information Systems</div>
+                        <p>Marriott School of Business</p>
+                        <p>GPA: 3.72 / 4.00</p>
+                        <p>Relevant Coursework: Database Management, Systems Analysis & Design, Business Analytics, Web Development, Financial Accounting, Managerial Economics</p>
+                    </div>
+                    <div class="flex-shrink-0 resume-date">
+                        <span>Aug 2023 – Apr 2026</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section class="resume-section" id="skills">
+            <div>
+                <h2 class="mb-5">Skills</h2>
+                <div class="subheading mb-3">Technical Skills</div>
+                <div class="mb-4">
+                    <span class="skill-tag">SQL</span>
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">HTML / CSS</span>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">Tableau</span>
+                    <span class="skill-tag">Excel (Advanced)</span>
+                    <span class="skill-tag">Power BI</span>
+                    <span class="skill-tag">Git / GitHub</span>
+                </div>
+                <div class="subheading mb-3">Professional Skills</div>
+                <div>
+                    <span class="skill-tag">Project Management</span>
+                    <span class="skill-tag">Data Analysis</span>
+                    <span class="skill-tag">Public Speaking</span>
+                    <span class="skill-tag">Team Leadership</span>
+                    <span class="skill-tag">Technical Writing</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- AWARDS -->
+        <section class="resume-section" id="awards">
+            <div>
+                <h2 class="mb-5">Awards & Honors</h2>
+                <ul class="list-unstyled">
+                    <li class="mb-3">
+                        <i class="bi bi-trophy-fill text-primary me-2"></i>
+                        <strong>Dean's List</strong> — Fall 2023, Winter 2024, Fall 2024, Winter 2025
+                    </li>
+                    <li class="mb-3">
+                        <i class="bi bi-trophy-fill text-primary me-2"></i>
+                        <strong>IS Case Competition — 2nd Place</strong> (March 2025) — Led a team of 4 in analyzing a business process challenge and proposing a technology-driven solution.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Highlight active nav link on scroll
+        const sections = document.querySelectorAll('.resume-section');
+        const navLinks = document.querySelectorAll('#sideNav .nav-link[href^="#"]');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const top = section.offsetTop - 100;
+                if (scrollY >= top) current = section.getAttribute('id');
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
